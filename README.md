@@ -1,6 +1,6 @@
 # Trabalho 2 - Testes Funcionais (Engenharia de Software III)
 
-**Equipe:** Eli Ruan dos Santos Carvalho e Carlos Eduardo
+**Equipe:** Eli Ruan dos Santos Carvalho / Carlos Eduardo Coutinho Barbosa
 **Ambiente:** Windows 11 | Python 3.12.10 | Selenium | pytest 9.1.1 | pytest-html 4.2.0 | Chrome
 
 ## Estrutura do Repositorio
