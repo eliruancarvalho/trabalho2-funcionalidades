@@ -15,3 +15,6 @@
 1. Instale as dependencias: python -m pip install flask selenium pytest pytest-html
 2. Suba o Sistema A (porta 5000) e/ou Sistema B (porta 8000) com python app.py.
 3. Execute pytest -v --html=relatorio.html dentro da pasta do desafio desejado.
+
+
+**Vídeo da Apresentação (Pacote B):** [Assistir no YouTube: [https://youtu.be/rdB63XycNt0]
