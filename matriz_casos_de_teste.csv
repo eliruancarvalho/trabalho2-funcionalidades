@@ -1,0 +1,26 @@
+Escopo,ID,Regra,Pre-condicao,Dados,Passos,Resultado Esperado,Arquivo/Funcao
+Desafio A,CT01,R1 Login valido,Sistema resetado,20260001 / senha123,Abrir login e entrar,Redireciona para /matricula/disciplinas,test_matricula.py::test_ct01_login_valido
+Desafio A,CT02,R1 Senha invalida,Sistema resetado,20260001 / senha_errada,Abrir login e entrar,Exibe Matricula ou senha invalidas.,test_matricula.py::test_ct02_ct03_login_invalido
+Desafio A,CT03,R1 Matricula inexistente,Sistema resetado,99999999 / senha123,Abrir login e entrar,Exibe Matricula ou senha invalidas.,test_matricula.py::test_ct02_ct03_login_invalido
+Desafio A,CT04,R2 Acesso sem login,Deslogado,N/A,Abrir /matricula/disciplinas,Redireciona para /matricula/login,test_matricula.py::test_ct04_acesso_sem_login
+Desafio A,CT05,R3 Limite 0 disciplinas,Logado,Nenhuma,Confirmar sem selecionar,Exibe Selecione ao menos uma disciplina.,test_matricula.py::test_ct05_nenhuma_disciplina
+Desafio A,CT06,R3/R7 1 disciplina e vaga,Logado,1 disciplina,Selecionar e confirmar,Sucesso + COMP-NNNNNN + 1 vaga a menos,test_matricula.py::test_ct06_uma_disciplina_sucesso_e_vaga
+Desafio A,CT07,R3/R7 5 disciplinas,Logado,5 disciplinas sem choque,Selecionar e confirmar,Sucesso e todas listadas,test_matricula.py::test_ct07_cinco_disciplinas_sucesso
+Desafio A,CT08,R3 6 disciplinas,Logado,6 disciplinas,Selecionar e confirmar,Exibe Maximo de 5 disciplinas por semestre.,test_matricula.py::test_ct08_seis_disciplinas_rejeitado
+Desafio A,CT09,R4 Choque de horario,Logado,2 no mesmo horario,Selecionar par e confirmar,Exibe Choque de horario entre disciplinas selecionadas.,test_matricula.py::test_ct09_choque_de_horario
+Desafio A,CT10,R5 Vagas esgotadas,Vagas cheias via API,Disciplina lotada,Selecionar e confirmar,Exibe Vagas esgotadas,test_matricula.py::test_ct10_vagas_esgotadas
+Desafio A,CT11,R6 Matricula unica,Ja matriculado via API,20260001,Logar e matricular novamente,Exibe Aluno ja possui matricula neste semestre.,test_matricula.py::test_ct11_matricula_duplicada
+Desafio B,CT01,Fluxo valido,Sistema resetado,Maria Silva / maria@ads.local / 1,Preencher e confirmar,Sucesso e registro na lista,test_inscricoes.py::test_ct01_inscricao_valida
+Desafio B,CT02,Mesmo email outro curso,Sistema resetado,maria@ads.local cursos 1 e 2,Inscrever nos dois cursos,Ambas aceitas na lista,test_inscricoes.py::test_ct02_mesmo_email_em_outro_curso
+Desafio B,CT03,Nome vazio,Sistema resetado,Espacos / maria@ads.local / 1,Enviar formulario,Erro de tamanho e nao grava,test_inscricoes.py::test_ct03_nome_vazio
+Desafio B,CT04,Email invalido,Sistema resetado,Maria / sem_arroba / 1,Enviar formulario,Exibe E-mail invalido e nao grava,test_inscricoes.py::test_ct04_email_invalido
+Desafio B,CT05,Curso obrigatorio,Sistema resetado,Maria / maria@ads.local / vazio,Enviar formulario,Exibe Curso obrigatorio e nao grava,test_inscricoes.py::test_ct05_curso_ausente
+Desafio B,CT06,Limite 2 chars,Sistema resetado,Ab / ab@ads.local / 1,Enviar formulario,Erro de tamanho e nao grava,test_inscricoes.py::test_ct06_nome_2_caracteres_invalido
+Desafio B,CT07,Limite 3 chars,Sistema resetado,Ana / ana@ads.local / 1,Enviar formulario,Aceita e exibe na lista,test_inscricoes.py::test_ct07_nome_3_caracteres_valido
+Desafio B,CT08,Limite 60 chars,Sistema resetado,60 chars / a60@ads.local / 1,Enviar formulario,Aceita e exibe na lista,test_inscricoes.py::test_ct08_nome_60_caracteres_valido
+Desafio B,CT09,Limite 61 chars,Sistema resetado,61 chars / a61@ads.local / 1,Enviar formulario,Erro de tamanho e nao grava,test_inscricoes.py::test_ct09_nome_61_caracteres_invalido
+Desafio B,CT10,Duplicidade,1 inscricao curso 1,JOAO@ADS.LOCAL / 1,Reinscrever com maiusculas,Exibe Inscricao ja existente,test_inscricoes.py::test_ct10_duplicidade_maiusculas_e_espacos
+Desafio B,CT11,Lotacao,2 inscricoes curso 1,3o aluno / 1,Tentar 3a inscricao,Exibe Curso sem vagas e nao grava,test_inscricoes.py::test_ct11_lotacao_terceira_inscricao
+Desafio B,CT12,Cancelamento,2 inscricoes curso 1,Cancelar 1a e inscrever 3o,Cancelar e reinscrever,Exibe Inscricao cancelada e aceita 3o,test_inscricoes.py::test_ct12_cancelamento_libera_vaga
+Projeto Anterior,CT01-CT05,Fila FIFO e persistencia,Banco vazio,Pedidos validos,Criar e avancar status,Respeita ordem e persiste no SQLite,test_pizzaria_integration.py
+Projeto Anterior,CT06-CT10,Validacao de entrada,Banco vazio,Nome/sabor vazios ou preco <=0,Chamar criar_pedido,Lanca DadosPedidoIncompletosError sem gravar,test_pizzaria_integration.py
